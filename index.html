@@ -458,7 +458,7 @@ function viewRFQ(){
    $("#rfq-main").innerHTML="<div class='ok-box'><div class='eyebrow'>Permintaan dibuat</div><div class='rfqno mono'>"+esc(no)+"</div><p>"+(sent?"RFQ Anda sudah masuk ke sistem kami. Tim sales akan mengirimkan penawaran (SPH).":"Kirim detail permintaan ini ke tim sales melalui WhatsApp agar segera diproses.")+"</p><p><button class='btn btn-wa' id='rfqwa'>Kirim via WhatsApp</button> <a class='btn btn-line' href='#katalog'>Kembali ke Katalog</a></p></div>";
    $("#rfqwa").onclick=function(){openWA(msg);};track("generate_lead",{rfq:no,items:items.length});if(!sent)openWA(msg);}
   if(!C.rfqEndpoint){done(false);return;}
-  var dp={brand:"Maleo Tools",role:"pembeli",name:f.pic,company:f.company,phone:f.whatsapp,email:f.email,city:f.location,need:msg.slice(0,2000),qty:items.length?items.length+" item":"",consent_wa:"1",page_url:location.href.slice(0,500),t:String(Math.round((window.performance&&performance.now())||5000)),website:""};
+  var dp={brand:"Maleo Tools",role:"pembeli",name:f.pic,company:f.company,phone:f.whatsapp,email:f.email,city:f.location,need:msg.slice(0,2000),qty:items.length?items.length+" item":"",consent_wa:"1",page_url:location.href.slice(0,500),t:String(Math.round((window.performance&&performance.now())||5000)),website:"",src:(window.__dayaSrc&&window.__dayaSrc())||undefined};
   fetch(C.rfqEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dp)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(j.rfq_number)no=j.rfq_number;done(true);}).catch(function(){done(false);});};
  document.title="Permintaan Penawaran (RFQ) — Maleo Tools";}
 /* ---------- router ---------- */
