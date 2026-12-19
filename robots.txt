@@ -47,5 +47,5 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://tools.maleobulava.id/sitemap.xml
-# Ringkasan untuk LLM: https://tools.maleobulava.id/llms.txt
+Sitemap: https://maleotools.maleobulava.id/sitemap.xml
+# Ringkasan untuk LLM: https://maleotools.maleobulava.id/llms.txt
